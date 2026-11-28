@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore and discover internship opportunities.">
+    <title>Internship Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <h1>InternshipHub</h1>
+            <a href="#internships">Explore Internships</a>
+        </nav>
+    </header>
+
+    <main>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>Find Your Perfect Internship</h2>
+        <p>Explore opportunities and start building your career.</p>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats-section">
+
+        <div class="stat-card">
+            <h2 id="totalInternships">0</h2>
+            <p>Internship Opportunities</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="totalDomains">0</h2>
+            <p>Available Domains</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="totalOpenings">0</h2>
+            <p>Total Openings</p>
+        </div>
+
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+
+        <div class="search-group">
+            <label for="searchInput">Search Internships</label>
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search by internship title or company">
+        </div>
+
+        <div class="search-group">
+            <label for="domainFilter">Filter by Domain</label>
+            <select id="domainFilter">
+                <option value="">All Domains</option>
+            </select>
+        </div>
+
+    </section>
+
+    <!-- Internship Listings -->
+    <section class="internship-section" id="internships">
+
+        <h2>Available Internships</h2>
+
+        <p id="resultCount" aria-live="polite"></p>
+
+        <div id="internshipContainer" class="internship-grid"></div>
+
+        <p id="emptyMessage" hidden>No internships found.</p>
+
+        <p id="errorMessage" hidden>
+            Unable to load internships. Please try again.
+        </p>
+
+    </section>
+
+</main>
+        <section class="hero">
+            <h2>Find Your Perfect Internship</h2>
+            <p>Explore opportunities and start building your career.</p>
+        </section>
+
+        <section class="stats-section">
+    <div class="stat-card">
+        <h2 id="totalInternships">0</h2>
+        <p>Internship Opportunities</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="totalDomains">0</h2>
+        <p>Available Domains</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="totalOpenings">0</h2>
+        <p>Total Openings</p>
+    </div>
+<section class="search-section" aria-label="Search internships">
+
+    <div class="search-group">
+        <label for="searchInput">Search internships</label>
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search by internship title or company">
+    </div>
+
+    <div class="search-group">
+        <label for="domainFilter">Filter by domain</label>
+        <select id="domainFilter">
+            <option value="">All Domains</option>
+        </select>
+    </div>
+
+</section>
+            
+        <section class="internship-section" id="internships">
+            <h2>Available Internships</h2>
+            <p id="resultCount" aria-live="polite"></p>
+            <div id="internshipContainer" class="internship-grid"></div>
+            <p id="emptyMessage" hidden>No internships found.</p>
+            <p id="errorMessage" hidden>Unable to load internships. Please try again.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 InternshipHub. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

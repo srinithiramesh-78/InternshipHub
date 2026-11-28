@@ -1,0 +1,499 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #6655e8;
+    --primary-dark: #5141cf;
+    --dark: #17172f;
+    --text: #42445a;
+    --muted: #85869c;
+    --background: #f7f7fc;
+    --white: #ffffff;
+    --border: #ececf5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+
+.header {
+    background: white;
+    padding: 18px 7%;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.navbar h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.navbar a {
+    text-decoration: none;
+    background: var(--primary);
+    color: white;
+    padding: 12px 23px;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    background: var(--primary-dark);
+}
+
+/* HERO */
+
+.hero {
+    padding: 95px 20px 110px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #5141cf, #8878f5);
+}
+
+.hero h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(32px, 5vw, 50px);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #eeeaff;
+    line-height: 1.6;
+}
+
+/* STATISTICS */
+
+.stats-section {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 20px rgba(55, 45, 120, 0.05);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card h2 {
+    color: var(--primary);
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* SEARCH SECTION */
+
+.search-section {
+    max-width: 850px;
+    width: calc(100% - 40px);
+    margin: 35px auto 55px;
+    padding: 30px;
+    background: white;
+    border-radius: 16px;
+    display: flex;
+    align-items: flex-end;
+    gap: 25px;
+    box-shadow: 0 10px 35px rgba(55, 45, 120, 0.08);
+}
+
+.search-group {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.search-group input,
+.search-group select {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fafaff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.search-group input:focus,
+.search-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(102, 85, 232, 0.12);
+}
+
+/* INTERNSHIP SECTION */
+
+.internship-section {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 20px 25px 65px;
+}
+
+.internship-section h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+#resultCount {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* INTERNSHIP GRID */
+
+.internship-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.internship-card {
+    background: white;
+    padding: 27px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.internship-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(55, 45, 120, 0.10);
+    border-color: #d9d2ff;
+}
+
+.internship-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 21px;
+    margin-bottom: 13px;
+}
+
+.internship-card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+/* DOMAIN BADGE */
+
+.domain-badge {
+    display: inline-block;
+    background: #eeeaff;
+    color: var(--primary);
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* INTERNSHIP DETAILS */
+
+.internship-details {
+    margin: 12px 0;
+}
+
+.internship-details p {
+    font-size: 14px;
+    margin: 10px 0;
+    color: #77778c;
+}
+
+/* SKILLS */
+
+.internship-card h4 {
+    font-size: 14px;
+    margin: 18px 0 10px;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-tag {
+    background: #f2f3f9;
+    color: #55566b;
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* APPLY BUTTON */
+
+.apply-button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #6655e8, #8878f5);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.apply-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* EMPTY AND ERROR STATES */
+
+#emptyMessage,
+#errorMessage {
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 14px;
+}
+
+#emptyMessage {
+    background: #fff8eb;
+    color: #a15c16;
+}
+
+#errorMessage {
+    background: #fff0f0;
+    color: #c03939;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* FOOTER */
+
+footer {
+    background: #19182f;
+    color: #c5c4da;
+    padding: 25px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #a89bff;
+    outline-offset: 3px;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (min-width: 601px) and (max-width: 900px) {
+
+    .header {
+        padding: 18px 5%;
+    }
+
+    .hero {
+        padding: 75px 25px;
+    }
+
+    .hero h2 {
+        font-size: 40px;
+    }
+
+    .stats-section {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        padding: 0 20px;
+    }
+
+    .search-section {
+        width: 90%;
+        padding: 25px;
+        gap: 15px;
+    }
+
+    .internship-section {
+        padding: 25px;
+    }
+
+    .internship-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .internship-card {
+        padding: 22px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 17px 15px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .navbar h1 {
+        font-size: 25px;
+    }
+
+    .navbar a {
+        width: 100%;
+        text-align: center;
+        padding: 11px;
+    }
+
+    .hero {
+        padding: 65px 18px 75px;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+        line-height: 1.2;
+        margin-bottom: 15px;
+    }
+
+    .hero p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* Statistics */
+
+    .stats-section {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin: 25px auto;
+        padding: 0 12px;
+    }
+
+    .stat-card {
+        padding: 18px 5px;
+        min-width: 0;
+    }
+
+    .stat-card h2 {
+        font-size: 25px;
+    }
+
+    .stat-card p {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    /* Search */
+
+    .search-section {
+        width: calc(100% - 30px);
+        margin: 25px 15px 40px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .search-group {
+        width: 100%;
+        flex: none;
+    }
+
+    .search-group label {
+        font-size: 14px;
+        margin-bottom: 9px;
+    }
+
+    .search-group input,
+    .search-group select {
+        width: 100%;
+        height: 46px;
+        font-size: 14px;
+    }
+
+    /* Internship cards */
+
+    .internship-section {
+        padding: 15px 15px 45px;
+    }
+
+    .internship-section h2 {
+        font-size: 27px;
+    }
+
+    .internship-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .internship-card {
+        width: 100%;
+        padding: 23px;
+    }
+
+    .internship-card h3 {
+        font-size: 20px;
+    }
+}
