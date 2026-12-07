@@ -1,41 +1,49 @@
+const API_URL = "http://localhost:5000/api/internships";
+
 const internshipContainer = document.getElementById("internshipContainer");
 const searchInput = document.getElementById("searchInput");
 const domainFilter = document.getElementById("domainFilter");
 const emptyMessage = document.getElementById("emptyMessage");
 const errorMessage = document.getElementById("errorMessage");
+const loadingMessage = document.getElementById("loadingMessage");
+const retryButton = document.getElementById("retryButton");
 const resultCount = document.getElementById("resultCount");
 
 let internships = [];
 
 async function loadInternships() {
-    try {
-        errorMessage.hidden = true;
+    loadingMessage.hidden = false;
+    errorMessage.hidden = true;
+    emptyMessage.hidden = true;
+    internshipContainer.replaceChildren();
 
-        const response = await fetch("internships.json");
+    try {
+        const response = await fetch(API_URL);
 
         if (!response.ok) {
-            throw new Error("Unable to load internship data");
+            throw new Error("Unable to load internships");
         }
 
-        const data = await response.json();
+        const result = await response.json();
 
-        if (!Array.isArray(data.internships)) {
-            throw new Error("Invalid internship data");
+        if (!result.success || !Array.isArray(result.data)) {
+            throw new Error("Invalid API response");
         }
 
-        internships = data.internships;
+        internships = result.data;
 
         updateStatistics();
         loadDomains();
         displayInternships(internships);
 
     } catch (error) {
-        internshipContainer.replaceChildren();
-        resultCount.textContent = "";
-        emptyMessage.hidden = true;
         errorMessage.hidden = false;
+        resultCount.textContent = "";
+    } finally {
+        loadingMessage.hidden = true;
     }
 }
+
 function updateStatistics() {
     document.getElementById("totalInternships").textContent =
         internships.length;
@@ -44,19 +52,20 @@ function updateStatistics() {
         new Set(internships.map(item => item.domain)).size;
 
     document.getElementById("totalOpenings").textContent =
-        internships.reduce((total, item) => total + item.openings, 0);
+        internships.filter(item => item.applications_open === 1).length;
 }
+
 function loadDomains() {
     const domains = [...new Set(
-        internships.map(internship => internship.domain)
+        internships.map(item => item.domain)
     )].sort();
 
     domainFilter.replaceChildren();
 
-    const defaultOption = document.createElement("option");
-    defaultOption.value = "";
-    defaultOption.textContent = "All Domains";
-    domainFilter.appendChild(defaultOption);
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "All Domains";
+    domainFilter.appendChild(option);
 
     domains.forEach(domain => {
         const option = document.createElement("option");
@@ -72,87 +81,110 @@ function displayInternships(records) {
     emptyMessage.hidden = records.length !== 0;
 
     resultCount.textContent =
-        `${records.length} internship${records.length !== 1 ? "s" : ""} found`;
+        `${records.length} internship(s) found`;
 
-    records.forEach(internship => {
-
+    records.forEach(item => {
         const card = document.createElement("article");
         card.className = "internship-card";
 
         const title = document.createElement("h3");
-        title.textContent = internship.title;
+        title.textContent = item.title;
 
         const domain = document.createElement("span");
         domain.className = "domain-badge";
-        domain.textContent = internship.domain;
-
-        const details = document.createElement("div");
-        details.className = "internship-details";
+        domain.textContent = item.domain;
 
         const mode = document.createElement("p");
-        mode.textContent = `📍 ${internship.mode}`;
+        mode.textContent = `📍 ${item.mode}`;
 
-        const location = document.createElement("p");
-        location.textContent = `🌍 ${internship.location}`;
+        const duration = document.createElement("p");
+        duration.textContent = `⏳ ${item.duration_weeks} Weeks`;
 
-        const openings = document.createElement("p");
-        openings.textContent = `👥 ${internship.openings} Openings`;
+        const status = document.createElement("p");
+        status.textContent = item.applications_open === 1
+            ? "Applications Open"
+            : "Applications Closed";
 
-        const skillsTitle = document.createElement("h4");
-        skillsTitle.textContent = "Required Skills";
+        const button = document.createElement("button");
+        button.className = "apply-button";
+        button.textContent = item.applications_open === 1
+            ? "Apply Now"
+            : "Applications Closed";
+        button.disabled = item.applications_open !== 1;
 
-        const skills = document.createElement("div");
-        skills.className = "skills-list";
+        button.addEventListener("click", () => {
+    document.getElementById("applicationSection").hidden = false;
 
-        internship.skills.forEach(skill => {
-            const skillTag = document.createElement("span");
-            skillTag.className = "skill-tag";
-            skillTag.textContent = skill;
-            skills.appendChild(skillTag);
-        });
+    document.getElementById("internshipId").value = item.id;
 
-        details.append(mode, location, openings);
-        const applyButton = document.createElement("button");
-        applyButton.className = "apply-button";
-        applyButton.textContent = "Apply Now";
-        applyButton.type = "button";
+    document.getElementById("applicationSection")
+        .scrollIntoView({ behavior: "smooth" });
+});
 
-        applyButton.addEventListener("click", () => {
-            alert(`You selected: ${internship.title}`);
-         });
-
-        card.append(title, domain, details, skillsTitle, skills, applyButton);
+        card.append(title, domain, mode, duration, status, button);
         internshipContainer.appendChild(card);
     });
 }
 
 function filterInternships() {
-    const searchValue = searchInput.value.toLowerCase().trim();
-    const selectedDomain = domainFilter.value;
+    const search = searchInput.value.toLowerCase().trim();
+    const domain = domainFilter.value;
 
-    const filteredRecords = internships.filter(internship => {
-
-        const searchableText = [
-            internship.title,
-            internship.domain,
-            internship.mode,
-            internship.location,
-            ...internship.skills
-        ].join(" ").toLowerCase();
-
-        const matchesSearch = searchableText.includes(searchValue);
+    const filtered = internships.filter(item => {
+        const matchesSearch =
+            item.title.toLowerCase().includes(search) ||
+            item.domain.toLowerCase().includes(search) ||
+            item.mode.toLowerCase().includes(search);
 
         const matchesDomain =
-            selectedDomain === "" ||
-            internship.domain === selectedDomain;
+            domain === "" || item.domain === domain;
 
         return matchesSearch && matchesDomain;
     });
 
-    displayInternships(filteredRecords);
+    displayInternships(filtered);
 }
 
 searchInput.addEventListener("input", filterInternships);
 domainFilter.addEventListener("change", filterInternships);
+retryButton.addEventListener("click", loadInternships);
+const applicationForm = document.getElementById("applicationForm");
 
+applicationForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const message = document.getElementById("applicationMessage");
+
+    const applicationData = {
+        internship_id: document.getElementById("internshipId").value,
+        applicant_name: document.getElementById("applicantName").value.trim(),
+        applicant_email: document.getElementById("applicantEmail").value.trim()
+    };
+
+    try {
+        const response = await fetch("http://localhost:5000/api/applications", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(applicationData)
+        });
+
+        const result = await response.json();
+
+        message.textContent = result.message;
+
+        if (response.ok) {
+            message.style.color = "green";
+            applicationForm.reset();
+            document.getElementById("applicationSection").hidden = true;
+        } else {
+            message.style.color = "red";
+        }
+
+    } catch (error) {
+        message.textContent = "Unable to submit application. Try again.";
+        message.style.color = "red";
+    }
+});
 loadInternships();
